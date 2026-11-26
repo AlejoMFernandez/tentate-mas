@@ -101,7 +101,7 @@ const esc = t => String(t ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '
 
 /* ---------- WOW: el cerezo de las tortas ---------- */
 const LAY = {
-  celu: { vb: [400, 700], w: '25%',
+  celu: { vb: [400, 700], w: '28%',
     main: 'M-20 690 C 80 640, 140 560, 170 470 S 230 300, 260 200 S 330 60, 420 10',
     n: [[78, 590, 'M72 662 Q 66 630 78 590'], [290, 590, 'M140 560 Q 236 556 290 590'], [92, 455, 'M170 482 Q 112 482 92 455'], [300, 405, 'M196 390 Q 262 384 300 405'],
         [96, 300, 'M222 302 Q 150 302 96 300'], [305, 250, 'M246 242 Q 290 240 305 250'], [180, 150, 'M276 166 Q 220 150 180 150'], [322, 92, 'M306 100 Q 314 96 322 92']],
@@ -170,10 +170,18 @@ function abrir(k, b) {
   ficha.hidden = false;
   ficha.style.animation = 'none'; void ficha.offsetWidth; ficha.style.animation = '';
   abierta = k; soltar(b); $('#semana').classList.add('abierta');
-  requestAnimationFrame(() => ficha.scrollIntoView({ block: 'nearest', behavior: reducido ? 'auto' : 'smooth' }));
+  requestAnimationFrame(() => {
+    // que la ficha quede entera entre la barra de arriba y los botones flotantes de abajo (sin contar su animación de entrada)
+    const top = arbol.getBoundingClientRect().top + ficha.offsetTop, alto = ficha.offsetHeight;
+    const arriba = $('#barra').offsetHeight + 14, abajo = innerHeight - (innerWidth < 900 ? 24 : 20);
+    let dy = 0;
+    if (top < arriba) dy = top - arriba; else if (top + alto > abajo) dy = Math.min(top + alto - abajo, top - arriba);
+    if (Math.abs(dy) > 2) scrollBy({ top: dy, behavior: reducido ? 'auto' : 'smooth' });
+  });
+  pill();
 }
 function cerrar() {
-  ficha.hidden = true; abierta = null; $('#semana').classList.remove('abierta');
+  ficha.hidden = true; abierta = null; $('#semana').classList.remove('abierta'); pill();
   arbol.querySelectorAll('.fl.on').forEach(f => f.classList.remove('on'));
 }
 const precioTxt = p => (p?.precio != null && window.KIT ? `${window.KIT.money(p.precio)}` : 'Precio: a confirmar');
@@ -348,11 +356,16 @@ document.addEventListener('click', e => {
 /* ---------- Box de regalo: la caja que se abre ---------- */
 let boxSel = null, boxTimer = 0;
 function itemsBox(p) {
-  const partes = String(p.descripcion || '').replace(/\.\s*Con flores\.?$/i, '').replace(/\.$/, '').split(/,\s*/);
-  const ult = partes.pop() || '', i = ult.lastIndexOf(' y ');
-  if (i > 0) partes.push(ult.slice(0, i), ult.slice(i + 3)); else partes.push(ult);
-  return partes.map(x => x.trim()).filter(Boolean)
-    .map(x => x.charAt(0).toUpperCase() + x.slice(1)).concat(/con flores/i.test(p.descripcion || '') ? ['Decoración con flores'] : []);
+  const txt = String(p.descripcion || '').replace(/\.?\s*Con flores\.?$/i, '').replace(/\.$/, '');
+  let partes;
+  if (txt.includes(';')) partes = txt.split(/;\s*/);
+  else {
+    partes = txt.split(/,\s*/);
+    const ult = partes.pop() || '', i = ult.lastIndexOf(' y ');
+    if (i > 0) partes.push(ult.slice(0, i), ult.slice(i + 3)); else partes.push(ult);
+  }
+  return partes.map(x => x.trim()).filter(Boolean).map(x => x.charAt(0).toUpperCase() + x.slice(1))
+    .concat(/con flores/i.test(p.descripcion || '') ? ['Decoración con flores'] : []);
 }
 function pintarBox() {
   const et = $('#boxEtiquetas'); if (!et) return;
@@ -421,6 +434,7 @@ const PINTAR = {
 
 /* ---------- La esquina: fila deslizable en el celu ---------- */
 arrastrable($('#galeria'));
+arrastrable($('#vitrina'));
 
 /* ---------- Cómo llegar: mapa con la flor ---------- */
 const LUGAR = { lat: -34.6153142, lng: -58.5246835 };
@@ -483,8 +497,31 @@ if ($('#vitrina')) vitIO.observe($('#vitrina'));
 
 /* ---------- la píldora del panel no tapa el hero, el cerezo ni los popups ---------- */
 const enPantalla = new Set();
-function pill() { const tapa = !$('#popEnc').hidden || !$('#menu').hidden; H.classList.toggle('sin-pill', enPantalla.size > 0 || tapa); H.classList.toggle('sin-fab', tapa); }
+function pill() {
+  const tapa = !$('#popEnc').hidden || !$('#menu').hidden;
+  H.classList.toggle('sin-pill', enPantalla.size > 0 || tapa);
+  H.classList.toggle('sin-fab', tapa);
+  // en el celu el carrito flotante no tapa el pie del hero ni la ficha del cerezo
+  H.classList.toggle('sin-fab-celu', heroVisible || !$('#ficha').hidden);
+}
+let heroVisible = true;
+new IntersectionObserver(es => { heroVisible = es[0].intersectionRatio > .35; pill(); H.classList.toggle('bajo', es[0].intersectionRatio < .35); }, { threshold: [0, .35, .6] }).observe($('#heroA'));
 const pillIO = new IntersectionObserver(es => { es.forEach(x => x.isIntersecting ? enPantalla.add(x.target) : enPantalla.delete(x.target)); pill(); }, { threshold: .12 });
-['#heroA', '#arbol'].forEach(q => $(q) && pillIO.observe($(q)));
+['#heroA', '#arbol', '.box__escena'].forEach(q => $(q) && pillIO.observe($(q)));
 new MutationObserver(pill).observe($('#popEnc'), { attributes: true, attributeFilter: ['hidden'] });
 new MutationObserver(pill).observe($('#menu'), { attributes: true, attributeFilter: ['hidden'] });
+
+/* ---------- al sumar algo, el carrito florece ---------- */
+document.addEventListener('kit:carrito', e => {
+  if (reducido || !(e.detail?.delta > 0)) return;
+  setTimeout(() => {
+    const fab = document.querySelector('.kit-fab'); if (!fab || fab.hidden) return;
+    const r = fab.getBoundingClientRect();
+    for (let i = 0; i < 8; i++) {
+      const p = document.createElement('i'); p.className = 'suelta suelta--fija';
+      const a = (i / 8) * Math.PI * 2;
+      p.style.cssText = `left:${r.left + 26}px;top:${r.top + r.height / 2}px;--dx:${Math.round(Math.cos(a) * 60)}px;--dy:${Math.round(Math.sin(a) * 60 - 20)}px;background:${i % 2 ? '#EBA3B8' : '#B92E63'}`;
+      document.body.appendChild(p); setTimeout(() => p.remove(), 1200);
+    }
+  }, 600);
+});

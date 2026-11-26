@@ -27,8 +27,8 @@
 <link rel="preload" href="fonts/nunito-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="kit/kit.css?v=1">
 <link rel="stylesheet" href="css/fuentes.css?v=1">
-<link rel="stylesheet" href="css/base.css?v=1">
-<link rel="stylesheet" href="css/secciones.css?v=1">
+<link rel="stylesheet" href="css/base.css?v=2">
+<link rel="stylesheet" href="css/secciones.css?v=4">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -85,6 +85,7 @@
 
   <!-- WOW · el cerezo de las tortas -->
   <section class="cerezo" id="semana" aria-labelledby="cerezoT">
+    <div class="petalos-caen" aria-hidden="true"></div>
     <div class="cerezo__cab rv">
       <p class="eti">Las de la semana</p>
       <h2 id="cerezoT">Este cerezo da <em>tortas</em></h2>
@@ -115,9 +116,9 @@
       <h2 id="pedidoT">La armamos <em>para vos</em></h2>
       <p class="pedido__bajada">Una maceta con flores, flores pintadas a espátula o la temática que se te ocurra. Elegís el modelo, nos dejás la dedicatoria y el día, y te confirmamos el precio por WhatsApp.</p>
       <ol class="pasos">
-        <li><b>Elegí</b> el modelo</li>
-        <li><b>Escribí</b> la dedicatoria</li>
-        <li><b>Elegí el día</b> y si la buscás o te la llevamos</li>
+        <li><span><b>Elegí</b> el modelo</span></li>
+        <li><span><b>Escribí</b> la dedicatoria</span></li>
+        <li><span><b>Elegí el día</b> y si la buscás o te la llevamos</span></li>
       </ol>
       <button class="cinta" type="button" data-encargar><span>Encargá tu torta</span></button>
     </div>
@@ -178,7 +179,7 @@
       <figure class="g g3"><img src="img/g-esquina.webp" width="720" height="736" alt="La esquina rosa de Tentate Más con sombrillas en la vereda" loading="lazy" decoding="async"></figure>
       <figure class="g g4"><img src="img/g-luces.webp" width="720" height="627" alt="Lámparas de luz cálida sobre las mesas" loading="lazy" decoding="async"></figure>
       <figure class="g g5"><img src="img/g-lleno.webp" width="1000" height="1333" alt="El salón lleno de gente un fin de semana" loading="lazy" decoding="async"></figure>
-      <figure class="g g6"><img src="img/g-frente.webp" width="900" height="752" alt="El frente crema con el cartel de Tentate Más" loading="lazy" decoding="async"></figure>
+      <figure class="g g6"><img src="img/g-mesa.webp" width="720" height="720" alt="Una porción de torta con dulce de leche y chocolate servida en una mesa del local" loading="lazy" decoding="async"></figure>
     </div>
   </section>
 
@@ -231,10 +232,10 @@
 <div data-kit="carta" id="datosTienda" data-kit-tienda="true" data-kit-pedir="false" hidden></div>
 <div data-kit="carta" id="datosLocal" data-kit-pedir="false" hidden></div>
 
-<script type="module" src="js/app.js?v=1"></script>
+<script type="module" src="js/app.js?v=3"></script>
 <script type="module">
   import { initKit } from './kit/kit.js?v=1';
-  window.KIT = await initKit({ config: 'cliente.json', carrito: { label: 'Tus tentaciones' } });
+  window.KIT = await initKit({ config: 'cliente.json', imagenes: { lqip: 'img/lqip.json' }, carrito: { label: 'Tus tentaciones' } });
   document.dispatchEvent(new Event('tm:kit'));
 </script>
 </body>

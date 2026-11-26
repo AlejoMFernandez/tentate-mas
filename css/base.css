@@ -36,7 +36,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr)}
 .cinta--chica{min-height:48px;padding:0 28px;font-size:13px}
 .subr{position:relative;display:inline-flex;align-items:center;min-height:48px;font:700 16px/1 var(--fB);text-decoration:none;color:var(--choco);padding:0 4px}
 .subr::after{content:"";position:absolute;left:4px;right:4px;bottom:10px;height:8px;
-  background:radial-gradient(circle at 4px 4px,var(--cerezo) 2.6px,transparent 3px) 0 0/14px 8px repeat-x;transition:transform .4s;transform-origin:left}
+  background:radial-gradient(circle at 4px 4px,var(--cerezo) 2.6px,transparent 3px) 0 0/14px 8px round no-repeat;transition:transform .4s;transform-origin:left}
 @media (hover:hover){.subr:hover::after{transform:scaleX(.55)}}
 .acciones{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px 26px}
 
@@ -98,7 +98,7 @@ html:not(.js) .rv{opacity:1;transform:none}
 .heroA__w2{font-style:italic;color:var(--cerezo)}
 .flora{position:relative;width:min(100%,42svh,420px);aspect-ratio:1;align-self:center;margin:4px 0}
 .flora__svg{width:100%;height:100%;overflow:visible;display:block}
-.flora .pf{cursor:pointer;transform-origin:var(--ox) var(--oy);transform-box:view-box;transition:transform .5s cubic-bezier(.3,1.3,.5,1)}
+.flora .pf{outline:none;cursor:pointer;transform-origin:var(--ox) var(--oy);transform-box:view-box;transition:transform .5s cubic-bezier(.3,1.3,.5,1)}
 .flora .pf image{transition:opacity 1s ease}
 .flora .pf.activo{transform:scale(1.045)}
 .flora .borde{fill:none;stroke:#fff;stroke-width:9;stroke-linejoin:round;pointer-events:none}
@@ -109,8 +109,9 @@ html:not(.js) .rv{opacity:1;transform:none}
 .heroA__lema{max-width:34ch;font-size:16px;color:var(--choco2)}
 .heroA .acciones{gap:8px 22px}
 /* entrada del hero A después de la intro */
-.heroA .heroA__sup,.heroA .heroA__t span,.heroA .heroA__pie>*{opacity:0}
-.listo .heroA .heroA__sup,.listo .heroA .heroA__t span,.listo .heroA .heroA__pie>*{animation:abre .85s cubic-bezier(.3,1.25,.5,1) both}
+/* el texto del hero se pinta desde el primer cuadro (debajo de la intro): solo se mueve, no aparece */
+@keyframes sube{from{transform:translateY(26px) rotate(-2deg)}to{transform:none}}
+.listo .heroA .heroA__sup,.listo .heroA .heroA__t span,.listo .heroA .heroA__pie>*{animation:sube .85s cubic-bezier(.3,1.25,.5,1) both}
 .listo .heroA .heroA__t .heroA__w1{animation-delay:.05s}.listo .heroA .heroA__t .heroA__w2{animation-delay:.16s}
 .listo .heroA .heroA__pie>*:nth-child(1){animation-delay:.32s}.listo .heroA .heroA__pie>*:nth-child(2){animation-delay:.42s}
 .flora .pf{opacity:0}
@@ -177,7 +178,7 @@ html:not(.js) .rv{opacity:1;transform:none}
 .ficha__foto{position:relative;background:var(--rosa2)}
 .ficha__foto img{width:100%;height:100%;object-fit:cover}
 .ficha__txt{padding:18px 22px 22px;display:grid;grid-template-rows:auto auto auto 1fr;gap:8px;align-content:start}
-.ficha__n{font:500 25px/1.12 var(--fT);color:var(--choco);padding-right:40px;height:2.24em;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;text-wrap:balance}
+.ficha__n{font:500 25px/1.12 var(--fT);color:var(--choco);padding-right:40px;max-height:2.24em;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;text-wrap:balance}
 .ficha__d{font-size:15px;line-height:1.45;height:2.9em;color:var(--choco2);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .ficha__p{font:800 13px/1.3 var(--fB);letter-spacing:.08em;text-transform:uppercase;color:var(--cerezo2)}
 .ficha .cinta{align-self:end;justify-self:start}
@@ -203,3 +204,6 @@ html:not(.js) .rv{opacity:1;transform:none}
   .arbol .deco{transform:none!important}
   .petalos-caen{display:none}
 }
+
+.flora .pf:focus{outline:none}
+.flora .pf:focus-visible .borde{stroke:var(--oro);stroke-width:14}

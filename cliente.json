@@ -223,7 +223,7 @@
     "categoria": "box",
     "nombre": "Box Roll",
     "precio": null,
-    "descripcion": "Exprimido de naranja, roll de canela con manzana, yogur con granola, alfajores sablée, mini scones de queso, medialunas de jamón y queso y degustación de mini brownies. Con flores.",
+    "descripcion": "Exprimido de naranja; roll de canela con manzana; yogur con granola; alfajores sablée; mini scones de queso; medialunas de jamón y queso; degustación de mini brownies. Con flores.",
     "foto": "img/box-roll.webp"
    },
    {
@@ -231,7 +231,7 @@
     "categoria": "box",
     "nombre": "Box Tentate",
     "precio": null,
-    "descripcion": "Mini tarta a elección, scon relleno con jamón crudo, rúcula y queso crema, jugo de frutos rojos, alfajores sablée, yogur con granola y mini brownies. Con flores.",
+    "descripcion": "Mini tarta a elección; scon relleno con jamón crudo, rúcula y queso crema; jugo de frutos rojos; alfajores sablée; yogur con granola; mini brownies. Con flores.",
     "foto": "img/box-tentate.webp"
    },
    {
@@ -239,7 +239,7 @@
     "categoria": "box",
     "nombre": "Box Croissant",
     "precio": null,
-    "descripcion": "Croissant, exprimido de naranja, mini scones de queso, alfajores sablée y una cajita de mini tartas. Con flores.",
+    "descripcion": "Croissant; exprimido de naranja; mini scones de queso; alfajores sablée; una cajita de mini tartas. Con flores.",
     "foto": "img/box-croissant.webp"
    },
    {
@@ -316,5 +316,6 @@
   "enviarPedido": "Enviar encargo",
   "pedidoListo": "¡Encargo enviado!",
   "pedidoPagadoSub": "Encargo {codigo} pagado. Te esperamos el día que elegiste."
- }
+ },
+ "demoVersion": 2
 }

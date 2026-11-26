@@ -21,6 +21,7 @@ button.cinta{border:0;cursor:pointer}
 .pedido__bajada{color:var(--choco2)}
 .pasos{list-style:none;margin:0;padding:0;display:grid;gap:14px;counter-reset:p}
 .pasos li{counter-increment:p;display:flex;align-items:center;gap:16px;font-size:17px;color:var(--choco)}
+.pasos li>span{flex:1;min-width:0}
 .pasos li::before{content:counter(p);flex:none;display:grid;place-items:center;width:44px;height:44px;background:var(--rosa);clip-path:url(#flor);font:500 20px/1 var(--fT);color:var(--cerezo2)}
 .pasos b{font-weight:800}
 @media (min-width:900px){
@@ -52,7 +53,8 @@ button.cinta{border:0;cursor:pointer}
 .caja__cinta--h{top:50%;left:0;right:0;height:13%;transform:translateY(-50%)}
 .caja__mono{position:absolute;left:50%;top:50%;width:34%;transform:translate(-50%,-62%);z-index:1;filter:drop-shadow(0 6px 8px rgba(74,42,30,.25))}
 .caja__nombre{position:absolute;left:50%;bottom:9%;transform:translateX(-50%);padding:8px 18px;background:#fff;border-radius:4px;font:400 28px/1 var(--fS);color:var(--cerezo2);white-space:nowrap;z-index:1}
-.caja.abierta .caja__tapa{transform:rotateX(84deg) translateY(-6%)}
+.caja__tapa{transition:transform .7s cubic-bezier(.6,0,.2,1),opacity .45s ease}
+.caja.abierta .caja__tapa{transform:translateY(-46%) rotate(-7deg) scale(.9);opacity:0;pointer-events:none}
 .tarjeta{position:relative;width:min(100%,420px);background:#fff;border-radius:6px 22px 22px 22px;padding:30px 30px 26px;display:grid;grid-template-rows:auto auto 1fr auto auto;gap:12px;
   box-shadow:0 18px 40px rgba(74,42,30,.12)}
 .tarjeta::before{content:"";position:absolute;top:18px;right:22px;width:14px;height:14px;border-radius:50%;background:var(--rosa2);box-shadow:inset 0 0 0 3px var(--rosa)}
@@ -202,3 +204,24 @@ html.sin-pill .kit-demo-pill{opacity:0;pointer-events:none;transform:translateY(
 #mapa .leaflet-control-attribution{padding:4px 10px;font-size:12px;border-radius:8px 0 0 0}
 #mapa .leaflet-control-attribution a{display:inline-block;padding:4px 2px}
 .tarjeta__te input{width:28px;height:28px}
+
+.pie__links a:focus-visible,.pie__cred a:focus-visible{outline:3px solid #F4B9C9;outline-offset:3px;border-radius:4px}
+.barra__logo{transition:opacity .3s,transform .3s}
+html.bajo .barra__logo{opacity:0;transform:scale(.8);pointer-events:none}
+/* celu: los flotantes del kit no tapan lo importante */
+@media (max-width:899px){
+  .pie{padding-bottom:calc(190px + env(safe-area-inset-bottom))}
+  html.sin-fab-celu .kit-fab{opacity:0!important;pointer-events:none!important;transform:translateY(20px)}
+  .vitrina{justify-self:stretch;min-width:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pad);gap:16px;padding:8px var(--pad) 16px;margin:0 calc(var(--pad) * -1);width:auto;max-width:none;scrollbar-width:none;cursor:grab;user-select:none;-webkit-user-select:none}
+  .vitrina::-webkit-scrollbar{display:none}
+  .vitrina.arrastra{cursor:grabbing;scroll-snap-type:none}
+  .vit{flex:0 0 62%;scroll-snap-align:start;background:#fff;border-radius:22px;padding:22px 16px 20px;box-shadow:0 12px 28px rgba(74,42,30,.08)}
+  .vit__foto{width:min(100%,180px)}
+  .vit img{pointer-events:none;-webkit-user-drag:none}
+}
+.vit__n{min-height:2.3em;display:flex;align-items:flex-start;justify-content:center}
+.ficha{scroll-margin:calc(var(--barra) + 14px) 0 120px}
+.cerezo>.cerezo__cab,.cerezo>.arbol{position:relative;z-index:2}
+.suelta--fija{position:fixed;z-index:96}
+/* en el celu, con algo en el carrito, queda un solo flotante */
+@media (max-width:899px){html.kit-has-cart .kit-demo-pill{opacity:0;pointer-events:none;transform:translateY(20px)}}
