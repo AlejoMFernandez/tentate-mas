@@ -63,7 +63,15 @@ if (flora) {
   svg.querySelectorAll('.pf').forEach(g => {
     g.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { pausa = true; marcar(g); } });
     g.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { pausa = false; marcar(null); } });
-    g.addEventListener('click', () => marcar(activo === g ? null : g));
+    g.addEventListener('click', () => {
+      if (activo === g) {
+        const id = [...g.querySelectorAll('image')].find(i => i.getAttribute('opacity') !== '0')?.getAttribute('href')?.match(/img\/([\w-]+)\.webp/)?.[1];
+        if (id && DATA.tortas.some(t => t.id === id)) { encargar(id); return; }
+        if (id === 'box') { $('#box').scrollIntoView({ behavior: reducido ? 'auto' : 'smooth' }); return; }
+        if (id === 'cookies' || id === 'roll') { $('#mostrador').scrollIntoView({ behavior: reducido ? 'auto' : 'smooth' }); return; }
+      }
+      marcar(g);
+    });
     g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); marcar(activo === g ? null : g); } });
   });
   // cada 3 s un pétalo cambia de torta (de a uno, en ronda)
@@ -393,8 +401,8 @@ function ponerBox(id, animar = true) {
     if (animar) requestAnimationFrame(() => caja.classList.add('abierta'));
     return;
   }
-  caja.classList.remove('abierta');                    // cierra la tapa, cambia lo de adentro y la vuelve a abrir
-  boxTimer = setTimeout(() => { img.src = foto(p); img.alt = `${p.nombre} abierto`; llenar(); caja.classList.add('abierta'); }, 620);
+  caja.classList.add('cerrando'); caja.classList.remove('abierta');   // la tapa aparece apoyada (sin pasar por arriba de nada), cambia lo de adentro y se vuelve a abrir
+  boxTimer = setTimeout(() => { img.src = foto(p); img.alt = `${p.nombre} abierto`; llenar(); caja.classList.remove('cerrando'); caja.classList.add('abierta'); }, 520);
 }
 function reservarTarjeta() {
   // la tarjeta mide siempre lo mismo: se reserva el alto del box con más cosas

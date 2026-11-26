@@ -225,3 +225,6 @@ html.bajo .barra__logo{opacity:0;transform:scale(.8);pointer-events:none}
 .suelta--fija{position:fixed;z-index:96}
 /* en el celu, con algo en el carrito, queda un solo flotante */
 @media (max-width:899px){html.kit-has-cart .kit-demo-pill{opacity:0;pointer-events:none;transform:translateY(20px)}}
+
+.caja.cerrando .caja__tapa{transition:opacity .3s ease}
+.kit-demo-pill:focus-visible{outline:3px solid var(--oro);outline-offset:3px}
