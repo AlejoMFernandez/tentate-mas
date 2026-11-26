@@ -1,0 +1,320 @@
+{
+ "$schema": "https://raw.githubusercontent.com/AlejoMFernandez/kit-demos/main/docs/cliente.schema.json",
+ "id": "tentate-mas",
+ "nombre": "Tentate Más",
+ "pais": "AR",
+ "idioma": "es",
+ "modo": "demo",
+ "whatsapp": "5491172362563",
+ "instagram": "tentate.mas",
+ "prefijoPedido": "TM",
+ "supabase": {
+  "url": "",
+  "anonKey": ""
+ },
+ "marca": {
+  "logo": "img/logo.svg",
+  "logoPanel": "img/logo.svg",
+  "favicon": "img/favicon.png",
+  "logoClaro": "img/logo.svg",
+  "isotipo": "img/logo.svg",
+  "colores": {
+   "fondo": "#F7ECDD",
+   "superficie": "#FFFDFB",
+   "texto": "#3B2219",
+   "primario": "#B92E63",
+   "acento": "#F3CDD3",
+   "borde": "#E7CFC6"
+  },
+  "fuentes": {
+   "titulos": "'Bodoni Moda', Didot, serif",
+   "texto": "'Nunito Sans', system-ui, sans-serif",
+   "googleFonts": "",
+   "css": "css/fuentes.css"
+  },
+  "estilo": {
+   "forma": "redondeada",
+   "sombra": "suave",
+   "borde": "1.5px",
+   "mayusculas": false
+  }
+ },
+ "modulos": {
+  "carta": true,
+  "carrito": true,
+  "reservas": false,
+  "admin": true,
+  "cartaQR": true,
+  "tienda": true
+ },
+ "horarios": {
+  "lun": [],
+  "mar": [
+   [
+    "09:00",
+    "20:30"
+   ]
+  ],
+  "mie": [
+   [
+    "09:00",
+    "20:30"
+   ]
+  ],
+  "jue": [
+   [
+    "09:00",
+    "20:30"
+   ]
+  ],
+  "vie": [
+   [
+    "09:00",
+    "20:30"
+   ]
+  ],
+  "sab": [
+   [
+    "10:00",
+    "20:30"
+   ]
+  ],
+  "dom": [
+   [
+    "16:00",
+    "20:30"
+   ]
+  ]
+ },
+ "pedidos": {
+  "salidas": [
+   "whatsapp",
+   "mercadopago"
+  ],
+  "tipos": [
+   "retiro",
+   "delivery"
+  ],
+  "envio": 0,
+  "minimo": 0,
+  "sinPrecio": "a_confirmar",
+  "encargo": {
+   "anticipacionHoras": 24,
+   "diasAdelante": 21,
+   "franjas": [
+    {
+     "id": "manana",
+     "nombre": "Mañana",
+     "desde": "09:00",
+     "hasta": "13:00"
+    },
+    {
+     "id": "tarde",
+     "nombre": "Tarde",
+     "desde": "16:00",
+     "hasta": "20:30"
+    }
+   ]
+  }
+ },
+ "pagos": {
+  "mercadopago": {
+   "endpoint": "https://kit-demos-amf.vercel.app/api/mp-preference",
+   "modo": "sandbox"
+  }
+ },
+ "carta": {
+  "categorias": [
+   {
+    "id": "tortas",
+    "nombre": "Tortas por encargo",
+    "tienda": true,
+    "anticipacionHoras": 48
+   },
+   {
+    "id": "box",
+    "nombre": "Box de regalo y desayunos",
+    "tienda": true,
+    "anticipacionHoras": 24
+   },
+   {
+    "id": "vitrina",
+    "nombre": "En el mostrador"
+   }
+  ],
+  "productos": [
+   {
+    "id": "maceta",
+    "categoria": "tortas",
+    "nombre": "Torta maceta",
+    "precio": null,
+    "descripcion": "Bizcocho cubierto, tierra de chocolate y flores arriba. Con la dedicatoria que quieras escrita a mano.",
+    "foto": "img/maceta.webp",
+    "etiquetas": [
+     "casa"
+    ]
+   },
+   {
+    "id": "marquise",
+    "categoria": "tortas",
+    "nombre": "Marquise de frutos rojos",
+    "precio": null,
+    "descripcion": "Marquise sin harina, crema y una montaña de frutos rojos.",
+    "foto": "img/marquise.webp"
+   },
+   {
+    "id": "pintada",
+    "categoria": "tortas",
+    "nombre": "Torta de flores pintadas",
+    "precio": null,
+    "descripcion": "Flores pintadas a espátula con crema, en los colores que elijas.",
+    "foto": "img/pintada.webp"
+   },
+   {
+    "id": "primavera",
+    "categoria": "tortas",
+    "nombre": "Torta primavera",
+    "precio": null,
+    "descripcion": "Flores de crema y rellenos frutales: lemon pie, frutos rojos, maracuyá o frutillas.",
+    "foto": "img/primavera.webp"
+   },
+   {
+    "id": "cheesecake",
+    "categoria": "tortas",
+    "nombre": "Cheesecake de frutos rojos",
+    "precio": null,
+    "descripcion": "Cheesecake cremoso con frutillas y frambuesas arriba.",
+    "foto": "img/cheesecake.webp"
+   },
+   {
+    "id": "rogel",
+    "categoria": "tortas",
+    "nombre": "Rogel",
+    "precio": null,
+    "descripcion": "Capas finitas y crocantes con dulce de leche y merengue flameado.",
+    "foto": "img/rogel.webp"
+   },
+   {
+    "id": "tiramisu",
+    "categoria": "tortas",
+    "nombre": "Tiramisú",
+    "precio": null,
+    "descripcion": "Vainillas con café, crema de mascarpone y cacao amargo arriba.",
+    "foto": "img/tiramisu.webp"
+   },
+   {
+    "id": "blanca",
+    "categoria": "tortas",
+    "nombre": "Torta de volados y flores",
+    "precio": null,
+    "descripcion": "Volados de crema y flores naturales, para cumpleaños y celebraciones.",
+    "foto": "img/blanca.webp"
+   },
+   {
+    "id": "tematica",
+    "categoria": "tortas",
+    "nombre": "Torta temática",
+    "precio": null,
+    "descripcion": "La armamos con la idea que nos traigas: personajes, colores, el nombre del cumpleañero.",
+    "foto": "img/tematica.webp"
+   },
+   {
+    "id": "box-roll",
+    "categoria": "box",
+    "nombre": "Box Roll",
+    "precio": null,
+    "descripcion": "Exprimido de naranja, roll de canela con manzana, yogur con granola, alfajores sablée, mini scones de queso, medialunas de jamón y queso y degustación de mini brownies. Con flores.",
+    "foto": "img/box-roll.webp"
+   },
+   {
+    "id": "box-tentate",
+    "categoria": "box",
+    "nombre": "Box Tentate",
+    "precio": null,
+    "descripcion": "Mini tarta a elección, scon relleno con jamón crudo, rúcula y queso crema, jugo de frutos rojos, alfajores sablée, yogur con granola y mini brownies. Con flores.",
+    "foto": "img/box-tentate.webp"
+   },
+   {
+    "id": "box-croissant",
+    "categoria": "box",
+    "nombre": "Box Croissant",
+    "precio": null,
+    "descripcion": "Croissant, exprimido de naranja, mini scones de queso, alfajores sablée y una cajita de mini tartas. Con flores.",
+    "foto": "img/box-croissant.webp"
+   },
+   {
+    "id": "cookies",
+    "categoria": "vitrina",
+    "nombre": "Cookies estilo New York",
+    "precio": null,
+    "descripcion": "Grandes, blanditas adentro, con Kinder o KitKat.",
+    "foto": "img/v-cookies.webp"
+   },
+   {
+    "id": "roll-canela",
+    "categoria": "vitrina",
+    "nombre": "Roll de canela",
+    "precio": null,
+    "descripcion": "Recién horneado, con glaseado.",
+    "foto": "img/roll.webp"
+   },
+   {
+    "id": "brownie",
+    "categoria": "vitrina",
+    "nombre": "Brownie",
+    "precio": null,
+    "descripcion": "El de la casa: húmedo y con costra.",
+    "foto": "img/v-brownie.webp"
+   },
+   {
+    "id": "blondies",
+    "categoria": "vitrina",
+    "nombre": "Blondies",
+    "precio": null,
+    "descripcion": "De chocolate blanco con frutos rojos.",
+    "foto": "img/v-blondies.webp"
+   },
+   {
+    "id": "pastelitos",
+    "categoria": "vitrina",
+    "nombre": "Pastelitos",
+    "precio": null,
+    "descripcion": "Hojaldre de verdad, de membrillo o de batata.",
+    "foto": "img/v-pastelitos.webp"
+   },
+   {
+    "id": "scon",
+    "categoria": "vitrina",
+    "nombre": "Scon de queso relleno",
+    "precio": null,
+    "descripcion": "Con apio, nueces y roquefort.",
+    "foto": "img/v-scon.webp"
+   },
+   {
+    "id": "alfajores",
+    "categoria": "vitrina",
+    "nombre": "Alfajores de lemon pie",
+    "precio": null,
+    "descripcion": "De lemon pie o de lemon pie con frutos rojos.",
+    "foto": "img/v-alfajores.webp"
+   },
+   {
+    "id": "brunch",
+    "categoria": "vitrina",
+    "nombre": "Brunch para dos",
+    "precio": null,
+    "descripcion": "Tostadas con palta, jamón crudo, huevos, frutas, jugo y café.",
+    "foto": "img/v-brunch.webp"
+   }
+  ]
+ },
+ "textos": {
+  "tuPedido": "Tus tentaciones",
+  "verPedido": "Ver tus tentaciones",
+  "carritoVacio": "Todavía no sumaste nada.",
+  "carritoVacioSub": "Elegí una torta del cerezo o un box de regalo y aparece acá.",
+  "enviarPedido": "Enviar encargo",
+  "pedidoListo": "¡Encargo enviado!",
+  "pedidoPagadoSub": "Encargo {codigo} pagado. Te esperamos el día que elegiste."
+ }
+}
