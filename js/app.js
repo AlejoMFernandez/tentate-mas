@@ -362,7 +362,7 @@ document.addEventListener('click', e => {
 });
 
 /* ---------- Box de regalo: la caja que se abre ---------- */
-let boxSel = null, boxTimer = 0;
+let boxSel = null;
 function itemsBox(p) {
   const txt = String(p.descripcion || '').replace(/\.?\s*Con flores\.?$/i, '').replace(/\.$/, '');
   let partes;
@@ -386,23 +386,12 @@ function ponerBox(id, animar = true) {
   const p = DATA.box.find(b => b.id === id); if (!p) return;
   boxSel = id;
   $('#boxEtiquetas').querySelectorAll('.etq').forEach(x => x.setAttribute('aria-selected', String(x.dataset.box === id)));
-  const caja = $('#caja'), img = $('#cajaImg');
-  const llenar = () => {
-    $('#tarjetaN').textContent = p.nombre;
-    const ul = $('#tarjetaLista');
-    ul.innerHTML = itemsBox(p).map((x, i) => `<li style="--i:${i}">${esc(x)}</li>`).join('');
-    ul.classList.remove('cambia'); void ul.offsetWidth; if (animar) ul.classList.add('cambia');
-    $('#tarjetaTe').checked = false;
-    $('.tarjeta__p').textContent = precioTxt(p);
-  };
-  clearTimeout(boxTimer);
-  if (!animar || reducido || !caja.classList.contains('abierta')) {
-    img.src = foto(p); img.alt = `${p.nombre} abierto`; llenar();
-    if (animar) requestAnimationFrame(() => caja.classList.add('abierta'));
-    return;
-  }
-  caja.classList.add('cerrando'); caja.classList.remove('abierta');   // la tapa aparece apoyada (sin pasar por arriba de nada), cambia lo de adentro y se vuelve a abrir
-  boxTimer = setTimeout(() => { img.src = foto(p); img.alt = `${p.nombre} abierto`; llenar(); caja.classList.remove('cerrando'); caja.classList.add('abierta'); }, 520);
+  const img = $('#cajaImg');
+  img.src = foto(p); img.alt = `${p.nombre}: todo lo que trae`;
+  $('#tarjetaN').textContent = p.nombre;
+  $('#tarjetaLista').innerHTML = itemsBox(p).map(x => `<li>${esc(x)}</li>`).join('');
+  $('#tarjetaTe').checked = false;
+  $('.tarjeta__p').textContent = precioTxt(p);
 }
 function reservarTarjeta() {
   // la tarjeta mide siempre lo mismo: se reserva el alto del box con más cosas
@@ -415,16 +404,13 @@ function reservarTarjeta() {
   t.style.height = max + 'px';
 }
 addEventListener('resize', () => { clearTimeout(reservarTarjeta.t); reservarTarjeta.t = setTimeout(reservarTarjeta, 200); });
-$('#boxEtiquetas')?.addEventListener('click', e => { const b = e.target.closest('.etq'); if (b && b.dataset.box !== boxSel) ponerBox(b.dataset.box); else if (b) $('#caja').classList.add('abierta'); });
-$('#caja')?.addEventListener('click', () => $('#caja').classList.add('abierta'));
+$('#boxEtiquetas')?.addEventListener('click', e => { const b = e.target.closest('.etq'); if (b && b.dataset.box !== boxSel) ponerBox(b.dataset.box); });
 $('#tarjetaCta')?.addEventListener('click', async e => {
   const p = DATA.box.find(b => b.id === boxSel); if (!p) return;
   const kit = await kitListo();
   kit.carrito.agregar(p.id, 1, { nota: $('#tarjetaTe').checked ? 'Con taza y té en hebras' : '', origen: e.currentTarget });
   aviso(`${p.nombre}: sumado a tu pedido`);
 });
-const cajaIO = new IntersectionObserver(es => { if (es.some(x => x.isIntersecting)) { setTimeout(() => $('#caja').classList.add('abierta'), 700); cajaIO.disconnect(); } }, { threshold: .45 });
-if ($('#caja')) cajaIO.observe($('#caja'));
 
 /* ---------- En el mostrador ---------- */
 function pintarVitrina() {
